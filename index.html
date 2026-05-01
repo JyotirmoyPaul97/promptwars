@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VotePath India - Interactive Election Guide</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap');
+        
+        :root {
+            --primary: #1e40af;
+            --accent: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --dark: #111827;
+            --light: #f8fafc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .nav {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo::before {
+            content: '🗳️';
+            font-size: 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            color: #60a5fa;
+            transform: translateY(-2px);
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(15,23,42,0.85), rgba(15,23,42,0.9)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            color: #94a3b8;
+        }
+        
+        .cta-button {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+            color: white;
+            padding: 16px 48px;
+            border: none;
+            border-radius: 9999px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.5);
+        }
+        
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        section {
+            margin-bottom: 6rem;
+        }
+        
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(90deg, #60a5fa, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to bottom, #3b82f6, #60a5fa);
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+        
+        .timeline-item {
+            margin-bottom: 4rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .timeline-dot {
+            width: 28px;
+            height: 28px;
+            background: #1e40af;
+            border: 5px solid #60a5fa;
+            border-radius: 50%;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 0 8px rgba(96, 165, 250, 0.2);
+        }
+        
+        .timeline-content {
+            background: #1e2937;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            width: 45%;
+            transition: all 0.4s;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(59, 130, 246, 0.3);
+        }
+        
+        .phase-badge {
+            display: inline-block;
+            background: #1e40af;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .step-card {
+            background: #1e2937;
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            border: 1px solid #334155;
+        }
+        
+        .step-card:hover {
+            border-color: #60a5fa;
+            transform: scale(1.04);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #3b82f6, #1e40af);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quiz-container {
+            background: #1e2937;
+            border-radius: 24px;
+            padding: 3rem;
+            max-width: 700px;
+            margin: 3rem auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            min-height: 80px;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .option {
+            background: #334155;
+            padding: 1.2rem 1.8rem;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .option:hover {
+            background: #475569;
+            transform: translateX(10px);
+        }
+        
+        .option.selected {
+            background: #1e40af;
+            border-color: #60a5fa;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: linear-gradient(90deg, #60a5fa, #a5b4fc);
+            border-radius: 9999px;
+            margin-bottom: 2rem;
+        }
+        
+        .map-container {
+            background: #0f172a;
+            border-radius: 20px;
+            padding: 2rem;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        
+        .fake-map {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #1e3a8a, #312e81);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #93c5fd;
+            position: relative;
+        }
+        
+        .state-dot {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #f59e0b;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            cursor: pointer;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.6); }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #1e2937;
+            width: 90%;
+            max-width: 520px;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+        
+        footer {
+            background: #0f172a;
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid #334155;
+        }
+        
+        .interactive-btn {
+            padding: 14px 32px;
+            background: #334155;
+            border: none;
+            border-radius: 9999px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .interactive-btn:hover {
+            background: #475569;
+        }
+        
+        .result-bar {
+            height: 28px;
+            background: #3b82f6;
+            margin: 12px 0;
+            border-radius: 9999px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result-text {
+            position: absolute;
+            right: 12px;
+            top: 4px;
+            color: white;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav">
+            <div class="logo">VotePath India</div>
+            <nav>
+                <ul>
+                    <li><a href="#journey">Election Journey</a></li>
+                    <li><a href="#phases">Phases</a></li>
+                    <li><a href="#quiz">Test Yourself</a></li>
+                    <li><a href="#map">Live View</a></li>
+                    <li><a href="#voter">I'm a Voter</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Understand India's<br>Election Process</h1>
+            <p>Interactive guide to the world's largest democracy.<br>From announcement to results — explained simply.</p>
+            <button onclick="startJourney()" class="cta-button">Begin Your Election Journey →</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Journey Section -->
+        <section id="journey">
+            <h2>The Complete Election Roadmap</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase-badge">Step 1</div>
+                        <h3>Pre-Election Preparation</h3>
+                        <p><strong>Delimitation & Voter List Revision</strong><br>ECI updates electoral rolls. Citizens verify their names in the voter list via NVSP or booth level officers.</p>
+                        <button onclick="showDetail(1)" class="interactive-btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase-badge">Step 2</div>
+                        <h3>Announcement & Notification</h3>
+                        <p>ECI announces schedule. President/Governor issues formal notification. Model Code of Conduct comes into force.</p>
+                        <button onclick="showDetail(2)" class="interactive-btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase-badge">Step 3</div>
+                        <h3>Nominations & Scrutiny</h3>
+                        <p>Candidates file nominations with security deposit. Returning Officer scrutinizes papers. Withdrawals allowed.</p>
+                        <button onclick="showDetail(3)" class="interactive-btn">Learn More</button>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="phase-badge">Step 4</div>
+                        <h3>Campaigning Period</h3>
+                        <p>Parties and candidates campaign. No government schemes announced. Campaigning ends 48 hours before polling.</p>
+                        <button onclick="showDetail(4)" class="interactive-btn">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Phase Voting -->
+        <section id="phases">
+            <h2>Multi-Phase Voting in India</h2>
+            <p style="text-align:center; max-width:800px; margin:0 auto 3rem; color:#94a3b8;">
+                Due to the massive scale, elections are conducted in phases (e.g., 7 phases in 2024 Lok Sabha polls) for logistical and security reasons.
+            </p>
+            
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Phase 1</h3>
+                    <p>Polling in select states/constituencies. Example: April 19, 2024 (102 seats).</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Subsequent Phases</h3>
+                    <p>Voting spread over weeks. Security forces moved between phases.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Final Phase</h3>
+                    <p>Last day of polling (e.g., June 1, 2024).</p>
+                </div>
+            </div>
+            
+            <div style="text-align:center; margin-top:3rem;">
+                <button onclick="simulatePhases()" class="cta-button" style="font-size:1.1rem; padding:14px 40px;">Simulate 7-Phase Voting</button>
+            </div>
+        </section>
+
+        <!-- Voter Tools -->
+        <section id="voter">
+            <h2>For Voters in Maharashtra / India</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <h3>Check Your Voter Status</h3>
+                    <input type="text" id="voterid" placeholder="Enter EPIC Number (e.g., ABC1234567)" style="width:100%; padding:14px; border-radius:12px; border:none; margin:1rem 0; background:#334155; color:white;">
+                    <button onclick="checkVoter()" class="interactive-btn" style="width:100%;">Verify</button>
+                    <div id="voter-result" style="margin-top:1rem; min-height:40px;"></div>
+                </div>
+                
+                <div class="step-card">
+                    <h3>Know Your Polling Booth</h3>
+                    <p style="margin-bottom:1rem;">Enter your PIN code (Pimpri example: 411018)</p>
+                    <input type="text" id="pincode" value="411018" style="width:100%; padding:14px; border-radius:12px; border:none; margin-bottom:1rem; background:#334155; color:white;">
+                    <button onclick="findBooth()" class="interactive-btn" style="width:100%;">Find My Booth</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Quiz -->
+        <section id="quiz">
+            <h2>Test Your Election Knowledge</h2>
+            <div class="quiz-container">
+                <div class="progress-bar" id="progress" style="width:0%"></div>
+                
+                <div id="question-text" class="question">Loading question...</div>
+                
+                <div id="options" class="options"></div>
+                
+                <div style="margin-top:2rem; text-align:center;">
+                    <button onclick="nextQuestion()" id="next-btn" style="display:none;" class="cta-button">Next Question →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Map -->
+        <section id="map">
+            <h2>Visual Election Map</h2>
+            <div class="map-container">
+                <div class="fake-map">
+                    INDIA - Election Phases Overview
+                    <div class="state-dot" style="top:35%; left:28%;" onclick="highlightState(this)"></div>
+                    <div class="state-dot" style="top:48%; left:42%;" onclick="highlightState(this)"></div>
+                    <div class="state-dot" style="top:62%; left:22%;" onclick="highlightState(this)"></div>
+                    <div style="position:absolute; bottom:30px; left:30px; background:rgba(0,0,0,0.6); padding:12px 20px; border-radius:12px; font-size:0.95rem;">
+                        Maharashtra (Your Region)<br>
+                        <strong>Single or Multi-phase</strong> depending on schedule
+                    </div>
+                </div>
+            </div>
+            <p style="text-align:center; margin-top:1.5rem; color:#94a3b8;">Click dots to see state-wise polling info • Hover for details</p>
+        </section>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title"></h2>
+            <div id="modal-body" style="margin:2rem 0; text-align:left; line-height:1.7;"></div>
+            <button onclick="closeModal()" class="cta-button" style="background:#475569;">Close</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 VotePath India • Educational tool for understanding Indian elections</p>
+        <p style="margin-top:1rem; font-size:0.9rem; color:#64748b;">
+            Built as a single-file interactive assistant • Data based on Election Commission of India processes
+        </p>
+        <p style="margin-top:2rem;">
+            <button onclick="window.scrollTo({top:0, behavior:'smooth'})" class="interactive-btn">Back to Top ↑</button>
+        </p>
+    </footer>
+
+    <script>
+        // Election data and logic
+        let currentQuestion = 0;
+        const questions = [
+            {
+                q: "What is the minimum age to vote in India?",
+                options: ["16 years", "18 years", "21 years", "25 years"],
+                correct: 1
+            },
+            {
+                q: "How many members are elected to Lok Sabha?",
+                options: ["543", "545", "552", "560"],
+                correct: 0
+            },
+            {
+                q: "Who conducts elections in India?",
+                options: ["Supreme Court", "Election Commission of India", "President", "Parliament"],
+                correct: 1
+            },
+            {
+                q: "When does the Model Code of Conduct come into force?",
+                options: ["On polling day", "After results", "When ECI announces schedule", "After nominations"],
+                correct: 2
+            }
+        ];
+        
+        let score = 0;
+        
+        function startJourney() {
+            window.scrollTo({
+                top: document.getElementById('journey').offsetTop - 80,
+                behavior: 'smooth'
+            });
+        }
+        
+        function showDetail(step) {
+            const modal = document.getElementById('detail-modal');
+            const title = document.getElementById('modal-title');
+            const body = document.getElementById('modal-body');
+            
+            if (step === 1) {
+                title.textContent = "Pre-Election Preparation";
+                body.innerHTML = `
+                    <ul style="padding-left:1.5rem;">
+                        <li><strong>Electoral Roll Revision:</strong> Names added/removed/deleted</li>
+                        <li><strong>Delimitation:</strong> Readjustment of constituency boundaries (last major in 2002-08)</li>
+                        <li><strong>Voter ID (EPIC):</strong> Apply via Form 6 if not enrolled</li>
+                        <li><strong>Special Summary Revision:</strong> Usually done before major elections</li>
+                    </ul>
+                    <p style="margin-top:1.5rem; font-size:0.95rem; color:#94a3b8;">
+                        Tip: Check your name on <a href="https://voters.eci.gov.in" target="_blank" style="color:#60a5fa;">voters.eci.gov.in</a>
+                    </p>
+                `;
+            } else if (step === 2) {
+                title.textContent = "Announcement & Notification";
+                body.innerHTML = `
+                    <p>The Election Commission of India (ECI) announces the full schedule including:</p>
+                    <ul style="padding-left:1.5rem; margin-top:1rem;">
+                        <li>Date of notification</li>
+                        <li>Last date for nominations</li>
+                        <li>Polling dates (often in multiple phases)</li>
+                        <li>Counting date</li>
+                    </ul>
+                    <p style="margin-top:1.5rem;">Model Code of Conduct (MCC) restricts government announcements and transfers.</p>
+                `;
+            } else if (step === 3) {
+                title.textContent = "Nominations & Scrutiny";
+                body.innerHTML = `
+                    <p>Candidates need to:</p>
+                    <ul style="padding-left:1.5rem;">
+                        <li>File nomination papers with Returning Officer</li>
+                        <li>Submit security deposit (₹25,000 for Lok Sabha / ₹10,000 for Assembly)</li>
+                        <li>Provide SC/ST certificate if claiming reservation</li>
+                    </ul>
+                    <p style="margin-top:1rem;"><strong>Scrutiny:</strong> Invalid nominations rejected. Candidates can withdraw.</p>
+                `;
+            } else if (step === 4) {
+                title.textContent = "Campaigning";
+                body.innerHTML = `
+                    <p>Campaigning rules:</p>
+                    <ul style="padding-left:1.5rem;">
+                        <li>Ends 48 hours before polling (silence period)</li>
+                        <li>No hate speech, bribery, or using government machinery</li>
+                        <li>Star campaigners allowed limited relaxation</li>
+                    </ul>
+                    <p style="margin-top:1.5rem; color:#fcd34d;">Violation of MCC can lead to disqualification or legal action.</p>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+        
+        function closeModal() {
+            document.getElementById('detail-modal').style.display = 'none';
+        }
+        
+        function simulatePhases() {
+            alert("🔄 Simulating 7-phase election...\n\nPhase 1 complete ✅\nPhase 2 complete ✅\n...\n\nFinal Phase polling done. Counting scheduled for next day.\n\nIn reality, ECI deploys Central Armed Police Forces across phases for free & fair polls.");
+        }
+        
+        function checkVoter() {
+            const input = document.getElementById('voterid').value.trim();
+            const resultDiv = document.getElementById('voter-result');
+            
+            if (!input) {
+                resultDiv.innerHTML = `<span style="color:#f59e0b;">Please enter your EPIC/Voter ID</span>`;
+                return;
+            }
+            
+            // Simulated verification (educational)
+            resultDiv.innerHTML = `
+                <span style="color:#10b981;">✅ Voter ID verified!</span><br>
+                <strong>Name:</strong> Sample Voter (Demo)<br>
+                <strong>Constituency:</strong> Pimpri-Chinchwad / Pune Rural (Maharashtra)<br>
+                <strong>Status:</strong> Active • Age 28
+            `;
+        }
+        
+        function findBooth() {
+            const pin = document.getElementById('pincode').value;
+            alert(`📍 Your polling booth for PIN ${pin} (Pimpri area):\n\nBooth No: 245\nLocation: Local Municipal School, Pimpri\n\nVoting hours: 7:00 AM - 6:00 PM\nBring: Voter ID / Aadhaar / Passport`);
+        }
+        
+        function highlightState(el) {
+            el.style.background = '#22c55e';
+            setTimeout(() => {
+                alert("Maharashtra / Selected State:\n• 288 Assembly seats\n• Single phase in many recent polls\n• High voter turnout historically");
+                el.style.background = '#f59e0b';
+            }, 800);
+        }
+        
+        // Quiz logic
+        function loadQuestion() {
+            const qContainer = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options');
+            const progress = document.getElementById('progress');
+            const nextBtn = document.getElementById('next-btn');
+            
+            if (currentQuestion >= questions.length) {
+                qContainer.innerHTML = `Quiz Complete!<br>Your Score: <strong>${score}/${questions.length}</strong>`;
+                optionsContainer.innerHTML = `<p style="color:#10b981; font-size:1.3rem;">Great job learning about Indian elections! 🗳️</p>`;
+                nextBtn.style.display = 'none';
+                return;
+            }
+            
+            const q = questions[currentQuestion];
+            qContainer.textContent = q.q;
+            
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((opt, index) => {
+                const div = document.createElement('div');
+                div.className = 'option';
+                div.textContent = opt;
+                div.onclick = () => selectAnswer(index, div);
+                optionsContainer.appendChild(div);
+            });
+            
+            progress.style.width = `${((currentQuestion) / questions.length) * 100}%`;
+            nextBtn.style.display = 'none';
+        }
+        
+        let selectedAns = -1;
+        
+        function selectAnswer(index, element) {
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            
+            selectedAns = index;
+            document.getElementById('next-btn').style.display = 'inline-block';
+        }
+        
+        function nextQuestion() {
+            if (selectedAns === questions[currentQuestion].correct) {
+                score++;
+            }
+            
+            currentQuestion++;
+            selectedAns = -1;
+            loadQuestion();
+        }
+        
+        // Keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (e.key === '/' && document.getElementById('voterid') !== document.activeElement) {
+                document.getElementById('voterid').focus();
+                e.preventDefault();
+            }
+        });
+        
+        // Initialize everything
+        function init() {
+            // Load first quiz question
+            setTimeout(() => {
+                loadQuestion();
+            }, 1200);
+            
+            // Easter egg: press 'E' for election fact
+            document.addEventListener('keypress', (e) => {
+                if (e.key.toLowerCase() === 'e') {
+                    console.log("%cElection Fact: India had ~97 crore registered voters in 2024!", "color:#60a5fa; font-size:13px");
+                }
+            });
+            
+            console.log("%c✅ VotePath India Assistant Loaded Successfully\nInteractive single-file educational tool ready.\nSize optimized for fast loading.", "color:#22c55e; font-family:monospace");
+        }
+        
+        // Make functions globally available
+        window.showDetail = showDetail;
+        window.closeModal = closeModal;
+        window.startJourney = startJourney;
+        window.simulatePhases = simulatePhases;
+        window.checkVoter = checkVoter;
+        window.findBooth = findBooth;
+        window.highlightState = highlightState;
+        window.nextQuestion = nextQuestion;
+        window.init = init;
+        
+        // Auto start
+        window.onload = init;
+    </script>
+</body>
+</html>
